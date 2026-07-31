@@ -1480,25 +1480,46 @@ function initLiquidReveal(){
     ctx.drawImage(brush, x - c, y - c);
   }
 
+  /* Decay is normalised to 60fps frames so the trail fades at the same
+     wall-clock rate on 60Hz, 120Hz and anything else. */
+  let prev = performance.now();
+  let cleared = true;
   (function tick(){
     requestAnimationFrame(tick);
     if (!cover || !bctx) return;
+    const now = performance.now();
+    const step = Math.min(Math.max((now - prev) / 16.667, 0), 4);
+    prev = now;
 
     const drawing = points.length > 0;
-    if (drawing) idle = 0;
-    else if (++idle > FADE_FRAMES) return;
+    if (drawing){
+      idle = 0;
+      cleared = false;
+    } else {
+      idle += step;
+      /* Latched so a fractional step can't skip past the threshold and leave
+         the last of the trail burnt onto the canvas for good. */
+      if (idle > FADE_FRAMES){
+        if (!cleared){
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cleared = true;
+        }
+        return;
+      }
+    }
 
-    const fade = drawing ? DECAY : Math.min(DECAY + idle * 0.004, 0.5);
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = `rgba(0,0,0,${fade})`;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (step > 0){
+      const base = drawing ? DECAY : Math.min(DECAY + idle * 0.004, 0.5);
+      const fade = 1 - Math.pow(1 - base, step);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = `rgba(0,0,0,${fade})`;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
     if (drawing){
       for (const p of points) stamp(p.x, p.y);
       points.length = 0;
-    } else if (idle === FADE_FRAMES){
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   })();
 }
