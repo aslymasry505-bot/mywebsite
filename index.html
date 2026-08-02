@@ -1352,7 +1352,11 @@ const countEl = document.getElementById('loader-count');
 const FILL_MS = 1300;
 const easeInOutCubic = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
+/* The exit spring keeps rendering after it passes the threshold, so this must
+   be idempotent — otherwise every frame re-runs startScroll (snapping the page
+   back to the top) and spawns another liquid-reveal loop. */
 function finishLoader(){
+  if (ready) return;
   ready = true;
   startScroll();
   releaseGated();
