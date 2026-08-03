@@ -292,34 +292,20 @@ svg{ width:1em; height:1em; display:block; flex:none }
 .rating .txt{ font-size:0.9375rem; font-weight:500; color:var(--ink) }
 .cta-row{ display:flex; flex-wrap:wrap; gap:0.75rem }
 
-/* Hero card / carousel */
-.hero-card{ width:100%; max-width:24rem; border:1px solid rgba(247,244,239,.6);
-  background:rgba(247,244,239,.72); padding:0.5rem; backdrop-filter:blur(12px);
-  box-shadow:0 1px 2px rgba(12,41,64,.06) }
-@media (min-width:1024px){ .hero-card{ width:20rem } }
-.hero-card .row{ display:flex; gap:0.5rem; cursor:pointer }
-.hero-card .tile{ aspect-ratio:1; width:6.5rem; display:grid; place-items:center;
-  background:var(--navy); font-size:1.875rem; color:var(--teal-light); flex:none }
-.hero-card .panel{ flex:1; background:rgba(239,234,226,.85); padding:0.75rem;
-  display:flex; flex-direction:column; justify-content:space-between; min-width:0 }
-.hero-card .slot{ position:relative; min-height:3.5rem }
-.hero-card .item{ position:absolute; inset:0; opacity:0; pointer-events:none;
-  transition:transform var(--t-slow) var(--ease), opacity var(--t-slow) var(--ease) }
-.hero-card .item.on{ opacity:1; transform:none; pointer-events:auto }
-.hero-card .cap{ font-size:0.6875rem; font-weight:500; text-transform:uppercase;
-  letter-spacing:0.14em; color:var(--muted) }
-.hero-card .ttl{ max-width:10ch; font-size:0.9375rem; font-weight:500; line-height:1.35;
-  color:var(--navy); margin-top:0.25rem }
-.hero-card .bottom{ display:flex; align-items:center; justify-content:space-between; gap:0.5rem }
-.hero-card .dots{ display:flex; gap:0.25rem }
-.hero-card .dots i{ height:0.125rem; width:0.375rem; background:rgba(12,41,64,.22);
-  transition:all var(--t-base) var(--ease) }
-.hero-card .dots i.on{ width:1rem; background:var(--teal) }
-.hero-card .navs{ display:flex; gap:0.375rem }
-.hero-card .navs button{ width:1.75rem; height:1.75rem; display:grid; place-items:center;
-  border:1px solid var(--line); background:var(--warm-white); color:var(--muted); font-size:0.75rem;
-  transition:color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease) }
-.hero-card .navs button:hover{ color:var(--navy); border-color:var(--navy) }
+/* Hero portrait — the studio is one person; lead with him */
+.portrait{ position:relative; width:100%; max-width:22rem; background:var(--navy);
+  border:1px solid rgba(247,244,239,.5); box-shadow:0 2px 10px rgba(12,41,64,.10) }
+@media (min-width:1024px){ .portrait{ width:20rem } }
+/* height:auto is required — the intrinsic height attribute otherwise wins
+   over aspect-ratio and renders the image at its full pixel height. */
+.portrait img{ width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:50% 22% }
+.portrait figcaption{ display:flex; flex-direction:column; gap:0.25rem;
+  padding:0.875rem 1rem 1rem; color:var(--warm-white) }
+.portrait .who{ font-size:1rem; font-weight:600; letter-spacing:0.01em }
+.portrait .role{ font-size:0.8125rem; color:rgba(247,244,239,.6) }
+.portrait .tech{ color:rgba(247,244,239,.45); margin-bottom:0.125rem }
+.portrait .shot{ position:relative; display:block }
+.portrait .bracket{ border-color:rgba(247,244,239,.9) }
 
 .partners{ width:100%; max-width:24rem }
 @media (min-width:1024px){ .partners{ width:20rem } }
@@ -668,10 +654,8 @@ svg{ width:1em; height:1em; display:block; flex:none }
         </h1>
 
         <div class="rating" data-reveal data-ready style="--ry:10px;--rd:480ms">
-          <span class="stars" aria-hidden="true">
-            <span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span><span data-i="star"></span>
           </span>
-          <span class="txt">Fawry · SODIC · Jumia · Bliss of Earth</span>
+          <span class="txt">Selected clients — Fawry · SODIC · Jumia · Bliss of Earth</span>
         </div>
 
         <div class="cta-row" data-reveal data-ready style="--ry:10px;--rd:540ms">
@@ -685,25 +669,21 @@ svg{ width:1em; height:1em; display:block; flex:none }
       </div>
 
       <div class="hero-right">
-        <div class="hero-card frame frame--ink" data-reveal data-ready style="--ry:16px;--rs:.96;--rd:320ms">
-          <div class="row" id="hero-card-row" role="button" tabindex="0" aria-label="Next highlight">
-            <div class="tile"><span data-i="mark"></span></div>
-            <div class="panel">
-              <div class="slot" id="hero-slot">
-                <div class="item on"><div class="cap">Production</div><div class="ttl">Runs on schedule.</div></div>
-                <div class="item"><div class="cap">Direction</div><div class="ttl">Framed with intent.</div></div>
-                <div class="item"><div class="cap">Post &amp; Delivery</div><div class="ttl">Cut for every channel.</div></div>
-              </div>
-              <div class="bottom">
-                <div class="dots" id="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-                <div class="navs">
-                  <button id="hero-prev" aria-label="Previous"><span data-i="arrow-left"></span></button>
-                  <button id="hero-next" aria-label="Next"><span data-i="arrow-right"></span></button>
-                </div>
-              </div>
-            </div>
+        <figure class="portrait" data-reveal data-ready style="--ry:16px;--rs:.96;--rd:320ms">
+          <div class="shot frame">
+          <!-- Drops to the navy caption panel rather than a broken-image icon
+               until assets/portrait.jpg is added. -->
+          <img src="assets/portrait.jpg" width="1500" height="2000" onerror="this.remove()"
+               alt="Mahmoud Elmasry, commercial videographer and photographer, Cairo" />
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket br"></span><span class="bracket bl"></span>
           </div>
-        </div>
+          <figcaption>
+            <span class="tech tech--light">Cairo · Available on location</span>
+            <span class="who">Mahmoud Elmasry</span>
+            <span class="role">Commercial Videographer &amp; Photographer</span>
+          </figcaption>
+        </figure>
 
         <div class="partners" data-reveal data-ready style="--ry:14px;--rd:420ms">
           <div class="lbl">Trusted by</div>
@@ -1548,46 +1528,6 @@ function tickClock(){
 tickClock();
 setInterval(tickClock, 1000);
 
-/* ==========================================================================
-   HERO CARD CAROUSEL
-   ========================================================================== */
-(function carousel(){
-  const items = [...document.querySelectorAll('#hero-slot .item')];
-  const dots = [...document.querySelectorAll('#hero-dots i')];
-  let index = 0;
-
-  function go(step){
-    const next = (index + step + items.length) % items.length;
-    if (next === index) return;
-    const dir = step > 0 ? 1 : -1;
-    const out = items[index], inc = items[next];
-
-    out.classList.remove('on');
-    out.style.transform = `translateY(${dir * -14}px)`;
-    out.style.opacity = '0';
-
-    inc.style.transition = 'none';
-    inc.style.transform = `translateY(${dir * 14}px)`;
-    inc.style.opacity = '0';
-    void inc.offsetWidth;
-    inc.style.transition = '';
-    inc.classList.add('on');
-    inc.style.transform = 'translateY(0)';
-    inc.style.opacity = '1';
-
-    dots[index].classList.remove('on');
-    dots[next].classList.add('on');
-    index = next;
-  }
-
-  document.getElementById('hero-next').addEventListener('click', e => { e.stopPropagation(); go(1); });
-  document.getElementById('hero-prev').addEventListener('click', e => { e.stopPropagation(); go(-1); });
-  const row = document.getElementById('hero-card-row');
-  row.addEventListener('click', () => go(1));
-  row.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
-  });
-})();
 
 /* ==========================================================================
    STATS COUNT-UP — top/bottom → center/center
