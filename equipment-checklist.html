@@ -89,6 +89,19 @@ input{font:inherit; color:inherit}
 }
 .iconbtn:hover{background:var(--surface-3); color:var(--ink)}
 
+.tabs{display:flex; gap:3px; background:var(--surface-2); border:1px solid var(--line);
+  padding:3px; border-radius:11px; flex:none}
+.tabs button{
+  background:transparent; border:none; border-radius:8px; padding:7px 15px;
+  font-size:14px; font-weight:600; color:var(--ink-2); white-space:nowrap;
+  display:flex; align-items:center; gap:6px;
+}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+.tabs .c{font-family:"Barlow Semi Condensed",sans-serif; font-size:11.5px; font-weight:700;
+  background:var(--accent); color:#fff; border-radius:999px; padding:0 6px; min-width:17px; text-align:center}
+.tabs .c:empty{display:none}
+
 /* ── Job bar ─────────────────────────────────────────────────────────── */
 .wrap{max-width:1180px; margin:0 auto; padding:16px}
 .job{
@@ -112,7 +125,6 @@ input{font:inherit; color:inherit}
 
 /* ── Toolbar ─────────────────────────────────────────────────────────── */
 .tools{display:flex; flex-direction:column; gap:10px; margin-top:14px}
-.searchrow{display:flex; gap:8px}
 .search{position:relative; flex:1; min-width:0}
 .search svg{position:absolute; inset-inline-start:12px; top:50%; transform:translateY(-50%); color:var(--ink-3); pointer-events:none}
 .search input{
@@ -168,6 +180,18 @@ input{font:inherit; color:inherit}
 @keyframes flash{0%,100%{background:var(--accent-soft)} 40%{background:var(--alert-soft)}}
 @media (prefers-reduced-motion:reduce){ .row.flash{animation:none} .row{transition:none} }
 
+/* ── Gear thumbnails ─────────────────────────────────────────────────── */
+.thumb{
+  flex:none; width:42px; height:42px; padding:0; overflow:hidden;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:9px;
+  display:grid; place-items:center; color:var(--ink-3);
+}
+.thumb:hover{border-color:var(--accent-bright); color:var(--accent); background:var(--accent-soft)}
+.thumb svg{width:26px; height:26px}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb.has{border-color:var(--line-strong); background:var(--surface-3)}
+.row.sel .thumb{border-color:var(--accent-line)}
+
 /* Latin names keep their own reading order but stay pinned to the RTL
    start edge, so name and caption stack against the same margin. */
 .row-main{flex:1; min-width:0; text-align:right}
@@ -179,13 +203,18 @@ input{font:inherit; color:inherit}
   display:inline-flex; align-items:center; gap:4px; margin-top:4px; font-size:11.5px; font-weight:600;
   color:var(--alert); background:var(--alert-soft); border-radius:999px; padding:1px 8px;
 }
-.stock{display:flex; align-items:center; gap:6px; flex:none}
-.pips{display:flex; gap:3px}
+.stock{display:flex; align-items:center; gap:8px; flex:none}
+/* Countable pips up to a dozen, a proportional meter beyond that —
+   either way every row shows its stock. */
+.meter{display:flex; gap:3px; align-items:center; width:99px; justify-content:flex-end}
 .pip{width:5px; height:15px; border-radius:2px; background:var(--surface-3); border:1px solid var(--line)}
 .pip.f{background:var(--accent-bright); border-color:var(--accent-bright)}
+.bar{width:99px; height:7px; border-radius:99px; background:var(--surface-3);
+  border:1px solid var(--line); overflow:hidden; display:block}
+.bar>span{display:block; height:100%; background:var(--accent-bright); border-radius:99px}
 .stock-n{font-family:"Barlow Semi Condensed",sans-serif; font-size:13px; font-weight:600;
   color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:34px; text-align:end}
-@media (max-width:560px){ .pips{display:none} }
+@media (max-width:620px){ .meter{display:none} }
 
 .step{display:flex; align-items:center; gap:2px; flex:none; background:var(--surface-2);
   border:1px solid var(--line); border-radius:10px; padding:2px}
@@ -302,17 +331,98 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
 .empty p{margin:0 0 4px; font-size:15px; font-weight:600; color:var(--ink-2)}
 .empty small{font-size:13px}
 
+/* ── View headers ────────────────────────────────────────────────────── */
+.viewhead{margin-bottom:16px}
+.viewhead h2{margin:0 0 3px; font-size:22px; font-weight:700; letter-spacing:-.3px}
+.viewhead p{margin:0; font-size:14px; color:var(--ink-2); max-width:62ch; line-height:1.6}
+.viewhead .hint{margin-top:5px; font-size:13px; color:var(--ink-3)}
+.viewhead .hint b{color:var(--ink-2)}
+.viewhead .hint bdi{font-family:"Barlow Semi Condensed",sans-serif; font-size:14px;
+  font-weight:600; color:var(--accent)}
+
 /* ── Kits ────────────────────────────────────────────────────────────── */
-.kits{display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:10px}
-.kits .lbl{font-family:"Barlow Semi Condensed",sans-serif; font-size:11px; font-weight:600;
-  letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
-.kit{display:flex; align-items:center; gap:0; background:var(--surface); border:1px solid var(--line);
-  border-radius:999px; overflow:hidden}
-.kit b{padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer}
-.kit b:hover{background:var(--accent-soft); color:var(--accent)}
-.kit .x{padding:6px 9px 6px 7px; background:transparent; border:none; border-inline-start:1px solid var(--line);
-  color:var(--ink-3); font-size:14px; line-height:1}
-.kit .x:hover{background:var(--alert-soft); color:var(--alert)}
+#kitList{display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr))}
+.kitcard{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:15px 16px; display:flex; flex-direction:column; gap:9px;
+  border-inline-start:3px solid transparent;
+}
+.kitcard.active{border-inline-start-color:var(--accent-bright); background:var(--accent-soft)}
+.kc-head{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+.kc-head h3{margin:0; font-size:17px; font-weight:700; overflow-wrap:anywhere}
+.kc-live{font-size:11px; font-weight:700; color:var(--accent); background:var(--surface);
+  border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+.kc-meta{font-size:12.5px; color:var(--ink-3); width:100%;
+  font-variant-numeric:tabular-nums}
+.kc-meta b{font-family:"Barlow Semi Condensed",sans-serif; font-size:14px; color:var(--ink-2)}
+.kc-prev{margin:0; font-size:13px; line-height:1.6; color:var(--ink-2); flex:1;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.kc-act{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; align-items:center}
+.kc-del{margin-inline-start:auto; padding:7px 9px}
+.btn-sm{padding:7px 12px; font-size:13px; border-radius:9px}
+.btn-danger{color:var(--alert)}
+.btn-danger:hover{background:var(--alert-soft); border-color:var(--alert)}
+
+.kitbar{
+  max-width:1180px; margin:8px auto 0; display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+  background:var(--accent-soft); border:1px solid var(--accent-line);
+  border-radius:10px; padding:7px 12px;
+}
+.kb-t{font-size:13px; color:var(--ink-2); margin-inline-end:auto}
+.kb-t b{color:var(--accent); font-weight:700}
+
+/* ── Database editor ─────────────────────────────────────────────────── */
+.dbtools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px}
+.dbsearch{flex:1; min-width:170px}
+.dbsearch input{width:100%; background:var(--surface); border:1px solid var(--line);
+  border-radius:10px; padding:9px 13px; font-size:14px}
+.dbsearch input:focus{border-color:var(--accent-bright); outline:none}
+.dbstat{font-family:"Barlow Semi Condensed",sans-serif; font-size:13px; font-weight:600;
+  color:var(--ink-3); white-space:nowrap}
+
+.dbhead, .dbrow{display:grid; gap:8px; align-items:center;
+  grid-template-columns:42px minmax(0,2fr) minmax(0,1.4fr) 122px 80px 38px}
+.dbhead{
+  padding:0 12px 7px; font-family:"Barlow Semi Condensed",Cairo,sans-serif; font-size:11px;
+  font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
+}
+.dbcat{display:flex; align-items:baseline; gap:9px; margin:18px 2px 7px}
+.dbcat>span:first-child{font-size:15.5px; font-weight:700}
+.dbcat .en{font-family:"Barlow Semi Condensed",sans-serif; font-size:10.5px; font-weight:600;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3)}
+.dbcat .rule{flex:1; height:1px; background:var(--line)}
+.dbcat .tot{font-family:"Barlow Semi Condensed",sans-serif; font-size:12px; color:var(--ink-3)}
+.dbrow{
+  background:var(--surface); border:1px solid var(--line); border-radius:10px;
+  padding:8px 12px; margin-bottom:6px; position:relative;
+}
+.dbrow.used{border-inline-start:3px solid var(--accent-bright)}
+.dbrow input, .dbrow select{
+  width:100%; min-width:0; background:var(--surface-2); border:1px solid transparent;
+  border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600;
+}
+/* Weight separates the two text fields where the column headers can't
+   (they're dropped on narrow screens): model leads, group supports. */
+.dbrow input[data-f="d"]{font-size:15px; font-weight:700}
+.dbrow input[data-f="g"]{font-size:13.5px; font-weight:600; color:var(--ink-2)}
+.dbrow input[type=number]{font-family:"Barlow Semi Condensed",sans-serif; text-align:center;
+  font-size:16px; font-weight:700; font-variant-numeric:tabular-nums}
+.dbrow input:hover, .dbrow select:hover{border-color:var(--line)}
+.dbrow input:focus, .dbrow select:focus{background:var(--surface); border-color:var(--accent-bright);
+  outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-bright) 16%, transparent)}
+.dbrow input::placeholder{font-weight:400; color:var(--ink-3)}
+.dbdel{
+  width:34px; height:34px; display:grid; place-items:center; background:transparent;
+  border:1px solid transparent; border-radius:8px; color:var(--ink-3);
+}
+.dbdel:hover{background:var(--alert-soft); border-color:var(--alert); color:var(--alert)}
+.dbnote{
+  grid-column:1 / -1; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:12px; font-weight:600; color:var(--alert); padding-top:2px;
+}
+.dbnote button{background:transparent; border:none; text-decoration:underline;
+  color:var(--ink-3); font-size:12px; padding:0}
+.dbnote button:hover{color:var(--ink)}
 
 /* ── Toast ───────────────────────────────────────────────────────────── */
 #toast{
@@ -324,8 +434,55 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
 #toast.on{opacity:1; transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){ #toast{transition:none} }
 
+/* ── Photo lightbox ──────────────────────────────────────────────────── */
+.lb{
+  position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:18px;
+  background:color-mix(in srgb, #05080A 72%, transparent); backdrop-filter:blur(3px);
+}
+.lb-card{
+  position:relative; background:var(--surface); border:1px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow-lift); padding:18px;
+  width:min(430px, 100%); max-height:calc(100dvh - 36px); overflow:auto; text-align:center;
+}
+.lb-x{
+  position:absolute; inset-inline-end:12px; inset-block-start:12px; width:32px; height:32px;
+  display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:9px; color:var(--ink-2);
+}
+.lb-x:hover{background:var(--surface-3); color:var(--ink)}
+.lb-img{
+  width:100%; aspect-ratio:4/3; border-radius:11px; overflow:hidden; background:var(--surface-2);
+  border:1px solid var(--line); display:grid; place-items:center; margin-bottom:13px;
+}
+.lb-img img{width:100%; height:100%; object-fit:contain; background:#fff}
+.lb-img.drawn{background:linear-gradient(150deg, var(--surface-2), var(--surface-3)); color:var(--accent)}
+.lb-img .lb-shape{width:44%; height:44%}
+.lb-card h3{margin:0 0 3px; font-size:19px; font-weight:700; overflow-wrap:anywhere}
+.lb-card h3.lat{font-family:"Barlow Semi Condensed",sans-serif; font-size:22px; direction:ltr}
+.lb-card p{margin:0; font-size:13px; color:var(--ink-3)}
+.lb-hint{margin-top:9px !important; font-size:12.5px !important; color:var(--ink-2) !important;
+  background:var(--surface-2); border-radius:9px; padding:8px 11px; line-height:1.55}
+.lb-act{display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+
 .hide{display:none !important}
 
+@media (max-width:840px){
+  .topbar-in{flex-wrap:wrap; row-gap:9px}
+  .tabs{order:3; width:100%}
+  .tabs button{flex:1; justify-content:center; padding:8px 10px}
+  #kitList{grid-template-columns:1fr}
+  /* Five columns of inputs don't survive a phone — stack them into a
+     two-row card where each field still says what it is. */
+  .dbhead{display:none}
+  .dbrow{grid-template-columns:42px 1fr 80px 38px; gap:7px}
+  .dbrow .thumb{grid-area:1 / 1 / 2 / 2}
+  .dbrow input[data-f="d"]{grid-area:1 / 2 / 2 / 5}
+  .dbrow input[data-f="g"]{grid-area:2 / 1 / 3 / 3}
+  .dbrow input[data-f="q"]{grid-area:2 / 3 / 3 / 4}
+  .dbrow .dbdel{grid-area:2 / 4 / 3 / 5}
+  .dbrow select{grid-area:3 / 1 / 4 / 5}
+  .dbnote{grid-area:4 / 1 / 5 / 5}
+}
 @media (max-width:640px){
   .lbl-wide{display:none}
   .dock .btn{padding:11px 12px}
@@ -380,13 +537,20 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
           <span class="sub">Gear Pull Sheet</span>
         </div>
       </div>
+
+      <nav class="tabs" id="tabs" aria-label="أقسام">
+        <button type="button" data-v="pick" aria-pressed="true">المعدات</button>
+        <button type="button" data-v="kits" aria-pressed="false">الأطقم<span class="c" id="kitCount"></span></button>
+        <button type="button" data-v="db" aria-pressed="false">الداتا بيز</button>
+      </nav>
+
       <button class="iconbtn" id="themeBtn" type="button" title="تبديل الوضع" aria-label="تبديل الوضع الليلي">
         <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"></svg>
       </button>
     </div>
   </header>
 
-  <!-- ══ PICK VIEW ═══════════════════════════════════════════════════ -->
+  <!-- ══ PICK ════════════════════════════════════════════════════════ -->
   <main id="pickView" class="wrap">
 
     <section class="job" aria-label="بيانات التصوير">
@@ -408,16 +572,12 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
       </div>
     </section>
 
-    <div class="kits" id="kits"></div>
-
     <div class="tools">
-      <div class="searchrow">
-        <div class="search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
-          <input id="q" type="search" placeholder="دوّر على معدة… مثلاً Godox أو Soft" autocomplete="off" aria-label="بحث في المعدات">
-        </div>
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="q" type="search" placeholder="دوّر على معدة… مثلاً Godox أو Soft" autocomplete="off" aria-label="بحث في المعدات">
       </div>
       <div class="chips" id="chips" role="group" aria-label="تصفية حسب القسم"></div>
     </div>
@@ -428,7 +588,7 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
         <path d="M12 5v14M5 12h14"/>
       </svg>
-      صنف مش موجود في القائمة
+      صنف للشيت ده بس (مش هيتحفظ في الداتا بيز)
     </button>
     <div class="addform hide" id="addForm">
       <input type="text" id="addName" placeholder="اسم المعدة" autocomplete="off" aria-label="اسم المعدة">
@@ -444,7 +604,7 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
         <span class="dot">·</span>
         <b id="tUnits" class="num">0</b><span>قطعة</span>
       </div>
-      <button class="btn" id="saveKit" type="button" title="احفظ الاختيار ده كطقم جاهز">
+      <button class="btn" id="saveKit" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>
         </svg>
@@ -458,9 +618,14 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
         </svg>
       </button>
     </div>
+    <div class="kitbar hide" id="kitBar">
+      <span class="kb-t">بتعدّل في طقم <b id="kbName"></b></span>
+      <button class="btn btn-sm" id="kbSave" type="button">حفظ التعديلات</button>
+      <button class="btn btn-sm" id="kbDetach" type="button">إنهاء</button>
+    </div>
   </div>
 
-  <!-- ══ SHEET VIEW ══════════════════════════════════════════════════ -->
+  <!-- ══ SHEET ═══════════════════════════════════════════════════════ -->
   <main id="sheetView" class="sheetwrap hide">
     <div class="actions">
       <button class="btn" id="backBtn" type="button">
@@ -491,6 +656,74 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
     <div class="paper" id="paper"></div>
   </main>
 
+  <!-- ══ KITS ════════════════════════════════════════════════════════ -->
+  <main id="kitsView" class="wrap hide">
+    <div class="viewhead">
+      <h2>الأطقم المحفوظة</h2>
+      <p>كل طقم اختيار محفوظ باسم — لتصوير معيّن أو لعميل معيّن. افتحه، زوّد أو امسح منه، واحفظ.</p>
+    </div>
+    <div id="kitList"></div>
+  </main>
+
+  <!-- ══ DATABASE ════════════════════════════════════════════════════ -->
+  <main id="dbView" class="wrap hide">
+    <div class="viewhead">
+      <h2>الداتا بيز</h2>
+      <p>مخزن المعدات كله. عدّل أي اسم أو عدد، ضيف صنف جديد أو امسح — الشيت والأطقم بيتحدّثوا على طول.</p>
+      <p class="hint">الاسم اللي بيطلع في الشيت = <b>المجموعة</b> + <b>الموديل</b> — يعني
+         <bdi class="lat">Reflictor 7inch · Photography</bdi></p>
+    </div>
+
+    <div class="dbtools">
+      <button class="btn btn-pri" id="dbAdd" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        صنف جديد
+      </button>
+      <div class="dbsearch">
+        <input id="dbq" type="search" placeholder="دوّر في الداتا بيز…" autocomplete="off" aria-label="بحث في الداتا بيز">
+      </div>
+      <span class="dbstat" id="dbStat"></span>
+      <button class="chip" id="noPhotoChip" type="button" aria-pressed="false"></button>
+      <button class="btn btn-sm" id="dbExport" type="button">تحميل نسخة</button>
+      <button class="btn btn-sm" id="dbImportBtn" type="button">استيراد نسخة</button>
+      <input type="file" id="dbFile" accept="application/json,.json" hidden>
+      <button class="btn btn-sm btn-danger" id="dbReset" type="button">استرجاع الأصلي</button>
+    </div>
+
+    <div class="dbhead">
+      <span></span><span>الموديل / التفاصيل</span><span>المجموعة</span><span>القسم</span><span>العدد</span><span></span>
+    </div>
+    <div id="dbList"></div>
+  </main>
+
+  <!-- ══ Gear photo ═══════════════════════════════════════════════════ -->
+  <div id="lb" class="lb hide" role="dialog" aria-modal="true" aria-labelledby="lbName">
+    <div class="lb-card">
+      <button class="lb-x" id="lbX" type="button" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+      <div class="lb-img" id="lbImg"></div>
+      <h3 id="lbName"></h3>
+      <p id="lbMeta"></p>
+      <p class="lb-hint" id="lbHint">دي رسمة توضيحية للنوع. صوّر المعدة نفسها عشان الشباب يعرفوها من أول نظرة.</p>
+      <div class="lb-act">
+        <button class="btn btn-pri" id="lbSet" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>
+            <circle cx="12" cy="13" r="3.4"/>
+          </svg>
+          صوّر أو اختار صورة
+        </button>
+        <button class="btn btn-danger hide" id="lbDel" type="button">امسح الصورة</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="photoFile" accept="image/*" hidden>
+
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -498,68 +731,64 @@ td.note-c{width:120px; border-inline-start:1px solid #E3E9ED}
 (function(){
 "use strict";
 
-/* ══ Data ═══════════════════════════════════════════════════════════════
-   Pulled from the "DB" sheet of Equipment_Checklist_.xlsx — 57 items.
-   c = category key, g = equipment group, d = details, q = units in stock,
-   n = a note carried over from the sheet that needs a human eye.        */
-const ITEMS = [
-  {"c":"light","g":"Video equipment","d":"nan light FS200","q":4,"i":0},
-  {"c":"light","g":"Video equipment","d":"nan light tupe 6c","q":2,"i":1},
-  {"c":"light","g":"Video equipment","d":"Godox 150w","q":2,"i":2},
-  {"c":"light","g":"Photo equipment","d":"Godox 800W","q":6,"i":3},
-  {"c":"light","g":"Photo equipment","d":"Godox 1000W","q":1,"i":4},
-  {"c":"light","g":"Photo equipment","d":"Visco 500w","q":2,"i":5},
-  {"c":"light","g":"Photo equipment","d":"Sigma 300W","q":2,"i":6},
-  {"c":"light","g":"Photo equipment","d":"Sigma 400W","q":1,"i":7},
-  {"c":"stands","g":"light stands","d":"New Silver Stands","q":5,"i":8},
-  {"c":"stands","g":"light stands","d":"Old Silver Stands","q":7,"i":9},
-  {"c":"stands","g":"light stands","d":"Black stands","q":3,"i":10},
-  {"c":"stands","g":"light stands","d":"Baby stand","q":1,"i":11},
-  {"c":"stands","g":"Boom stands","d":"Silver boom","q":1,"i":12},
-  {"c":"stands","g":"Boom stands","d":"Black boom","q":2,"i":13},
-  {"c":"stands","g":"Camera Tribode","d":"Manfrotto 055","q":1,"i":14},
-  {"c":"stands","g":"Camera Tribode","d":"Background stand","q":1,"i":15},
-  {"c":"stands","g":"Camera Tribode","d":"Foam holder","q":2,"i":16},
-  {"c":"stands","g":"Camera Tribode","d":"Flash holder","q":1,"i":17},
-  {"c":"mods","g":"Umprella","d":"White umprella 165cm","q":2,"i":18},
-  {"c":"mods","g":"Umprella","d":"Silver umprella 165cm","q":3,"i":19},
-  {"c":"mods","g":"Umprella","d":"2 in 1 umprella  90cm","q":1,"i":20},
-  {"c":"mods","g":"Octa","d":"Octa 120cm","q":1,"n":"الشيت مسجّل (-1) — راجع العدد","i":21},
-  {"c":"mods","g":"Octa","d":"Octa 90cm","q":1,"n":"1 بايظه","i":22},
-  {"c":"mods","g":"Soft box","d":"Strip 35x160","q":4,"i":23},
-  {"c":"mods","g":"Soft box","d":"Soft 60x90","q":3,"i":24},
-  {"c":"mods","g":"Soft box","d":"Soft 70x100","q":1,"i":25},
-  {"c":"mods","g":"Beauty dish","d":"Beauty dish 75cm","q":1,"i":26},
-  {"c":"mods","g":"Beauty dish","d":"Beauty dish 45cm","q":1,"i":27},
-  {"c":"mods","g":"Snoot","d":"Optical snoot","q":1,"i":28},
-  {"c":"mods","g":"Snoot","d":"Snoot","q":3,"i":29},
-  {"c":"mods","g":"Barn doors","d":"With grid","q":4,"i":30},
-  {"c":"mods","g":"Reflictor 7inch","d":"Video","q":4,"i":31},
-  {"c":"mods","g":"Reflictor 7inch","d":"Photography","q":5,"i":32},
-  {"c":"mods","g":"Reflictor 7inch","d":"Grid","q":3,"i":33},
-  {"c":"mods","g":"Lantern","d":"Lantern 65cm","q":1,"i":34},
-  {"c":"mods","g":"Parabolic","d":"90cm","q":1,"i":35},
-  {"c":"power","g":"light cable","d":"Video","q":7,"i":36},
-  {"c":"power","g":"light cable","d":"Photo","q":11,"i":37},
-  {"c":"power","g":"Power strip","d":"سليمه","q":2,"i":38},
-  {"c":"power","g":"Power strip","d":"ممكن نعمل","q":3,"i":39},
-  {"c":"power","g":"مشترك","d":"5 فيشه","q":1,"i":40},
-  {"c":"power","g":"مشترك","d":"3 فيشه","q":1,"i":41},
-  {"c":"power","g":"مشترك","d":"4 فيشه","q":4,"i":42},
-  {"c":"power","g":"مشترك","d":"6 فيشه","q":3,"i":43},
-  {"c":"power","g":"مشترك","d":"Hr office","q":1,"i":44},
-  {"c":"power","g":"مشترك","d":"Video editing office","q":2,"i":45},
-  {"c":"power","g":"مشترك","d":"Photo editing office","q":3,"i":46},
-  {"c":"power","g":"مشترك","d":"Coordinator office","q":1,"i":47},
-  {"c":"power","g":"مشترك","d":"Coffee corner","q":1,"i":48},
-  {"c":"power","g":"مشترك","d":"Ketchen","q":1,"i":49},
-  {"c":"reflect","g":"Reflector 5*1","d":"180X120","q":3,"i":50},
-  {"c":"reflect","g":"Reflector 5*2","d":"120X80","q":1,"i":51},
-  {"c":"reflect","g":"Circle Reflector 5*1","d":"110cm","q":1,"i":52},
-  {"c":"reflect","g":"Defuser","d":"180 X 120","q":1,"i":53},
-  {"c":"reflect","g":"Defuser","d":"120x80","q":1,"i":54},
-  {"c":"reflect","g":"Silver sheets","d":"","q":17,"i":55},
-  {"c":"reflect","g":"Blocking foam","d":"","q":4,"i":56}
+/* ══ Seed data ═════════════════════════════════════════════════════════
+   From the "DB" sheet of Equipment_Checklist_.xlsx. Each id is pinned to
+   the row's original position, so saved kits survive later edits. The
+   fixed office and kitchen power strips are left out — they never travel.
+   c = category, g = equipment group, d = details, q = units in stock,
+   n = a note from the sheet that still needs a human eye.               */
+const SEED = [
+  {"id":"i0","c":"light","g":"Video equipment","d":"nan light FS200","q":4},
+  {"id":"i1","c":"light","g":"Video equipment","d":"nan light tupe 6c","q":2},
+  {"id":"i2","c":"light","g":"Video equipment","d":"Godox 150w","q":2},
+  {"id":"i3","c":"light","g":"Photo equipment","d":"Godox 800W","q":6},
+  {"id":"i4","c":"light","g":"Photo equipment","d":"Godox 1000W","q":1},
+  {"id":"i5","c":"light","g":"Photo equipment","d":"Visco 500w","q":2},
+  {"id":"i6","c":"light","g":"Photo equipment","d":"Sigma 300W","q":2},
+  {"id":"i7","c":"light","g":"Photo equipment","d":"Sigma 400W","q":1},
+  {"id":"i8","c":"stands","g":"light stands","d":"New Silver Stands","q":5},
+  {"id":"i9","c":"stands","g":"light stands","d":"Old Silver Stands","q":7},
+  {"id":"i10","c":"stands","g":"light stands","d":"Black stands","q":3},
+  {"id":"i11","c":"stands","g":"light stands","d":"Baby stand","q":1},
+  {"id":"i12","c":"stands","g":"Boom stands","d":"Silver boom","q":1},
+  {"id":"i13","c":"stands","g":"Boom stands","d":"Black boom","q":2},
+  {"id":"i14","c":"stands","g":"Camera Tribode","d":"Manfrotto 055","q":1},
+  {"id":"i15","c":"stands","g":"Camera Tribode","d":"Background stand","q":1},
+  {"id":"i16","c":"stands","g":"Camera Tribode","d":"Foam holder","q":2},
+  {"id":"i17","c":"stands","g":"Camera Tribode","d":"Flash holder","q":1},
+  {"id":"i18","c":"mods","g":"Umprella","d":"White umprella 165cm","q":2},
+  {"id":"i19","c":"mods","g":"Umprella","d":"Silver umprella 165cm","q":3},
+  {"id":"i20","c":"mods","g":"Umprella","d":"2 in 1 umprella  90cm","q":1},
+  {"id":"i21","c":"mods","g":"Octa","d":"Octa 120cm","q":1,"n":"الشيت مسجّل (-1) — راجع العدد"},
+  {"id":"i22","c":"mods","g":"Octa","d":"Octa 90cm","q":1,"n":"1 بايظه"},
+  {"id":"i23","c":"mods","g":"Soft box","d":"Strip 35x160","q":4},
+  {"id":"i24","c":"mods","g":"Soft box","d":"Soft 60x90","q":3},
+  {"id":"i25","c":"mods","g":"Soft box","d":"Soft 70x100","q":1},
+  {"id":"i26","c":"mods","g":"Beauty dish","d":"Beauty dish 75cm","q":1},
+  {"id":"i27","c":"mods","g":"Beauty dish","d":"Beauty dish 45cm","q":1},
+  {"id":"i28","c":"mods","g":"Snoot","d":"Optical snoot","q":1},
+  {"id":"i29","c":"mods","g":"Snoot","d":"Snoot","q":3},
+  {"id":"i30","c":"mods","g":"Barn doors","d":"With grid","q":4},
+  {"id":"i31","c":"mods","g":"Reflictor 7inch","d":"Video","q":4},
+  {"id":"i32","c":"mods","g":"Reflictor 7inch","d":"Photography","q":5},
+  {"id":"i33","c":"mods","g":"Reflictor 7inch","d":"Grid","q":3},
+  {"id":"i34","c":"mods","g":"Lantern","d":"Lantern 65cm","q":1},
+  {"id":"i35","c":"mods","g":"Parabolic","d":"90cm","q":1},
+  {"id":"i36","c":"power","g":"light cable","d":"Video","q":7},
+  {"id":"i37","c":"power","g":"light cable","d":"Photo","q":11},
+  {"id":"i38","c":"power","g":"Power strip","d":"سليمه","q":2},
+  {"id":"i39","c":"power","g":"Power strip","d":"ممكن نعمل","q":3},
+  {"id":"i40","c":"power","g":"مشترك","d":"5 فيشه","q":1},
+  {"id":"i41","c":"power","g":"مشترك","d":"3 فيشه","q":1},
+  {"id":"i42","c":"power","g":"مشترك","d":"4 فيشه","q":4},
+  {"id":"i43","c":"power","g":"مشترك","d":"6 فيشه","q":3},
+  {"id":"i50","c":"reflect","g":"Reflector 5*1","d":"180X120","q":3},
+  {"id":"i51","c":"reflect","g":"Reflector 5*2","d":"120X80","q":1},
+  {"id":"i52","c":"reflect","g":"Circle Reflector 5*1","d":"110cm","q":1},
+  {"id":"i53","c":"reflect","g":"Defuser","d":"180 X 120","q":1},
+  {"id":"i54","c":"reflect","g":"Defuser","d":"120x80","q":1},
+  {"id":"i55","c":"reflect","g":"Silver sheets","d":"","q":17},
+  {"id":"i56","c":"reflect","g":"Blocking foam","d":"","q":4}
 ];
 
 const CATS = {
@@ -568,39 +797,45 @@ const CATS = {
   mods   :{ar:'الموديفايرز', en:'Modifiers'},
   power  :{ar:'الكهرباء',    en:'Power'},
   reflect:{ar:'العواكس',     en:'Reflectors'},
-  extra  :{ar:'إضافات',      en:'Extra'}
+  other  :{ar:'أخرى',        en:'Other'},
+  extra  :{ar:'إضافات الشيت', en:'Sheet extras'}
 };
-const ORDER = ['light','stands','mods','power','reflect','extra'];
+const ORDER = ['light','stands','mods','power','reflect','other','extra'];
+const DBCATS = ['light','stands','mods','power','reflect','other'];
 
 /* ══ State ═════════════════════════════════════════════════════════════ */
-const K = 'gps.v1.';
-let sel = {}, custom = [], kits = [], cid = 1;
-let filter = 'all', query = '', onlySel = false;
+const K = 'gps.v2.';
+let db = [], sel = {}, custom = [], kits = [], activeKit = null;
+let cid = 1, uid = 1;
+let filter = 'all', query = '', onlySel = false, dbQuery = '', view = 'pick';
+let noPhotoOnly = false;
 
 const $  = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
-/* Base direction comes from the first strong letter, so a mixed label like
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+/* Base direction follows the first strong letter, so a mixed label like
    "Power strip · سليمه" still reads left-to-right. */
 function isAr(s){
   const m = String(s == null ? '' : s).match(/[A-Za-z؀-ۿ]/);
   return m ? /[؀-ۿ]/.test(m[0]) : false;
 }
-const esc = s => String(s == null ? '' : s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 function store(k, v){ try{ localStorage.setItem(K+k, JSON.stringify(v)); }catch(e){} }
 function load(k, d){ try{ const v = localStorage.getItem(K+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
 
-/* Naming — the one piece of real judgement in here.
-   In the sheet, "details" is sometimes a complete product name ("Godox 800W")
-   and sometimes only a qualifier of its group ("Photography", "3 فيشه"). A bare
-   qualifier means nothing to whoever reads the printed list, so the group is
-   folded in unless the detail already carries it. These two groups are pure
-   containers — their details are always full product names. */
+/* ══ Naming ════════════════════════════════════════════════════════════
+   The sheet's "details" column is sometimes a complete product name
+   ("Godox 800W") and sometimes only a qualifier of its group
+   ("Photography", "3 فيشه"). A bare qualifier means nothing to whoever
+   reads the printed list, so the group gets folded in unless the detail
+   already carries it. These two groups are pure containers.            */
 const GENERIC = ['Video equipment', 'Photo equipment'];
 
 function label(it){
-  const g = it.g || '', d = it.d || '';
+  const g = (it.g || '').trim(), d = (it.d || '').trim();
   if(!d) return g;
   if(!g || d === g) return d;
   if(GENERIC.indexOf(g) >= 0) return d;
@@ -609,39 +844,205 @@ function label(it){
   if(words.some(w => dl.indexOf(w) >= 0)) return d;
   return g + ' · ' + d;
 }
-/* Only worth repeating the group when the name above doesn't already say it. */
 function groupOf(it){ return it.g && label(it).indexOf(it.g) < 0 ? it.g : ''; }
 function subLabel(it){
-  const c = CATS[it.c] ? CATS[it.c].ar : '';
-  return [groupOf(it), c].filter(Boolean).join(' · ');
+  return [groupOf(it), CATS[it.c] ? CATS[it.c].ar : ''].filter(Boolean).join(' · ');
 }
 function byId(id){
-  if(typeof id === 'string' && id.charAt(0) === 'c'){
-    for(let i=0;i<custom.length;i++) if(custom[i].id === id) return custom[i];
-    return null;
-  }
-  return ITEMS[+id] || null;
+  for(let i=0;i<db.length;i++) if(db[i].id === id) return db[i];
+  for(let i=0;i<custom.length;i++) if(custom[i].id === id) return custom[i];
+  return null;
 }
-function allOf(cat){
-  const base = ITEMS.filter(it => it.c === cat);
-  return cat === 'extra' ? custom.slice() : base;
+
+/* ══ Gear pictures ═════════════════════════════════════════════════════
+   Two layers. A line drawing of the equipment type is always there and
+   works offline — enough for someone to tell a beauty dish from an octa.
+   On top of that sits a real photo of this studio's own kit, taken by the
+   user; when one exists it wins, because recognising the actual object
+   beats recognising the category.                                       */
+const SHAPES = {
+  strobe:'<path d="M13 5.5 5 3v18l8-2.5z"/><rect x="13" y="8" width="6" height="8" rx="1.5"/><path d="M19 12h2"/>',
+  led:'<rect x="2" y="9" width="20" height="6" rx="3"/><path d="M6.5 12h.01M10 12h.01M13.5 12h.01M17 12h.01"/>',
+  stand:'<path d="M12 21V5"/><circle cx="12" cy="3.4" r="1.4"/><path d="M5 21l7-7 7 7"/><path d="M8.5 17.5h7"/>',
+  boom:'<path d="M8 21V7"/><path d="M3.5 21 8 16l4.5 5"/><path d="M3 7h14"/><circle cx="19.5" cy="7" r="1.8"/>',
+  tripod:'<rect x="9" y="3" width="6" height="3.4" rx="1"/><path d="M12 6.4v3.6M12 10 6.5 21M12 10l5.5 11M8.5 17h7"/>',
+  bgstand:'<path d="M4.5 21V6M19.5 21V6M2.5 6h19"/><path d="M8 6v10h8V6"/>',
+  holder:'<path d="M6 4v7a3.5 3.5 0 0 0 3.5 3.5H13"/><rect x="13" y="11" width="7" height="7" rx="1.5"/><path d="M4 4h4"/>',
+  umbrella:'<path d="M2.5 11a9.5 8 0 0 1 19 0z"/><path d="M12 11v7.5a2 2 0 0 0 4 0"/>',
+  octa:'<path d="M8.6 3h6.8L21 8.6v6.8L15.4 21H8.6L3 15.4V8.6z"/><circle cx="12" cy="12" r="2.4"/>',
+  softbox:'<rect x="3" y="5" width="12" height="14" rx="1"/><path d="M15 5.5 20 9v6l-5 3.5"/>',
+  strip:'<rect x="8.5" y="3" width="6" height="18" rx="1"/><path d="M14.5 3.5 18 6v12l-3.5 2.5"/>',
+  beauty:'<ellipse cx="12" cy="11.5" rx="9" ry="4.6"/><circle cx="12" cy="11.5" r="2.3"/><path d="M12 16.1V21"/>',
+  snoot:'<path d="M4 6v12l16-3.5v-5z"/><path d="M20 9.5v5"/>',
+  barn:'<rect x="8" y="8" width="8" height="8" rx="1"/><path d="M8 8 4.5 4.5M16 8l3.5-3.5M8 16l-3.5 3.5M16 16l3.5 3.5"/>',
+  dish:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+  grid:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+  lantern:'<circle cx="12" cy="12.5" r="7.5"/><path d="M12 5c-3.2 2.6-3.2 12.4 0 15M12 5c3.2 2.6 3.2 12.4 0 15"/><path d="M12 5V2.5"/>',
+  parabolic:'<path d="M5.5 4a11 9 0 0 0 0 16h13a11 9 0 0 1 0-16z"/><path d="M12 12h.01"/>',
+  cable:'<path d="M3 9c2.5-3.5 5.5 3.5 8 0s5.5 3.5 8 0"/><rect x="2" y="15" width="6" height="4" rx="1.2"/><path d="M4 15v-1.5M6 15v-1.5"/>',
+  powerstrip:'<rect x="2" y="9" width="20" height="6" rx="2"/><circle cx="7" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="17" cy="12" r="1.3"/>',
+  socket:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.2" cy="9.2" r="1.5"/><circle cx="14.8" cy="9.2" r="1.5"/><circle cx="9.2" cy="14.8" r="1.5"/><circle cx="14.8" cy="14.8" r="1.5"/>',
+  reflector5:'<ellipse cx="12" cy="12" rx="7" ry="9"/><ellipse cx="12" cy="12" rx="3.6" ry="5.6"/>',
+  diffuser:'<rect x="2.5" y="6" width="19" height="12" rx="1.2"/><path d="M7 6 2.5 10.5M12 6 2.5 15.5M17 6 4 18M21.5 8.5 12 18M21.5 14 17.5 18"/>',
+  sheet:'<path d="M2.5 8.5h13v11h-13z"/><path d="M6.5 8.5v-4h15v11h-6"/>',
+  foam:'<path d="M2 9h15v10H2z"/><path d="M2 9l4-4h15v10l-4 4"/>',
+  box:'<rect x="3.5" y="7" width="17" height="12.5" rx="1.5"/><path d="M3.5 11h17M9.5 7V4.5h5V7"/>'
+};
+/* First match wins, so the specific cases sit above the general ones. */
+const SHAPE_RULES = [
+  [/tupe|tube|panel|\bled\b/i,        'led'],
+  [/video equipment|photo equipment|godox|sigma|visco|nan light|strobe|flash head/i, 'strobe'],
+  [/boom/i,                           'boom'],
+  [/background stand/i,               'bgstand'],
+  [/holder|clamp/i,                   'holder'],
+  [/tribode|tripod|manfrotto/i,       'tripod'],
+  [/stand/i,                          'stand'],
+  [/umprella|umbrella/i,              'umbrella'],
+  [/octa/i,                           'octa'],
+  [/strip 3|strip \d|35x160/i,        'strip'],
+  [/soft ?box|^soft /i,               'softbox'],
+  [/beauty/i,                         'beauty'],
+  [/optical|snoot/i,                  'snoot'],
+  [/barn/i,                           'barn'],
+  [/grid/i,                           'grid'],
+  [/reflictor|reflector 7|7inch/i,    'dish'],
+  [/lantern/i,                        'lantern'],
+  [/parabolic/i,                      'parabolic'],
+  [/cable|كابل/i,                     'cable'],
+  [/power strip/i,                    'powerstrip'],
+  [/مشترك|socket|فيشه/i,              'socket'],
+  [/defuser|diffuser|دفيوزر/i,        'diffuser'],
+  [/silver sheet|sheet/i,             'sheet'],
+  [/foam/i,                           'foam'],
+  [/reflector|عاكس/i,                 'reflector5'],
+  [/camera|body|lens|sony|canon|nikon/i, 'tripod']
+];
+function shapeFor(it){
+  const hay = ((it.g || '') + ' ' + (it.d || '')).trim();
+  for(let i=0;i<SHAPE_RULES.length;i++) if(SHAPE_RULES[i][0].test(hay)) return SHAPE_RULES[i][1];
+  return 'box';
+}
+function shapeSVG(it, cls){
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+       + 'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+       + SHAPES[shapeFor(it)] + '</svg>';
+}
+
+/* Photos live in IndexedDB — localStorage is far too small for them. */
+const photoURL = {};
+let idbP = null;
+function openPhotos(){
+  if(idbP) return idbP;
+  idbP = new Promise((res, rej) => {
+    let r;
+    try{ r = indexedDB.open('gearPhotos', 1); }catch(e){ return rej(e); }
+    r.onupgradeneeded = () => { if(!r.result.objectStoreNames.contains('photos')) r.result.createObjectStore('photos'); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return idbP;
+}
+function photoTx(mode){
+  return openPhotos().then(d => d.transaction('photos', mode).objectStore('photos'));
+}
+function loadPhotos(){
+  return photoTx('readonly').then(st => new Promise(res => {
+    const keys = st.getAllKeys(), vals = st.getAll();
+    let k = null, v = null, done = 0;
+    const fin = () => { if(++done === 2){
+      k.forEach((id, i) => { try{ photoURL[id] = URL.createObjectURL(v[i]); }catch(e){} });
+      res();
+    }};
+    keys.onsuccess = () => { k = keys.result; fin(); };
+    vals.onsuccess = () => { v = vals.result; fin(); };
+    keys.onerror = vals.onerror = () => res();
+  })).catch(() => {});
+}
+function savePhoto(id, blob){
+  return photoTx('readwrite').then(st => new Promise((res, rej) => {
+    const r = st.put(blob, id);
+    r.onsuccess = () => {
+      if(photoURL[id]) URL.revokeObjectURL(photoURL[id]);
+      photoURL[id] = URL.createObjectURL(blob); res();
+    };
+    r.onerror = () => rej(r.error);
+  }));
+}
+function dropPhoto(id){
+  return photoTx('readwrite').then(st => new Promise(res => {
+    const r = st.delete(id);
+    r.onsuccess = r.onerror = () => {
+      if(photoURL[id]){ URL.revokeObjectURL(photoURL[id]); delete photoURL[id]; }
+      res();
+    };
+  })).catch(() => {});
+}
+/* Phone cameras produce 4000px files; a gear thumbnail needs nothing
+   near that, and the quota is finite. */
+function shrink(file, max){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.width * s));
+      cv.height = Math.max(1, Math.round(img.height * s));
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b => b ? res(b) : rej(new Error('encode')), 'image/jpeg', 0.78);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    img.src = url;
+  });
+}
+function thumbHTML(it){
+  const url = photoURL[it.id];
+  return '<button class="thumb'+(url ? ' has' : '')+'" type="button" data-shot="'+esc(it.id)+'"'
+       + ' aria-label="شوف صورة '+esc(label(it))+'">'
+       + (url ? '<img src="'+esc(url)+'" alt="" loading="lazy">' : shapeSVG(it))
+       + '</button>';
+}
+function noPhotoCount(){ return db.filter(it => !photoURL[it.id]).length; }
+function inCat(cat){
+  return cat === 'extra' ? custom.slice() : db.filter(it => it.c === cat);
 }
 function selCount(){
   let items = 0, units = 0;
-  for(const id in sel){ if(sel[id] > 0){ items++; units += sel[id]; } }
+  for(const id in sel){ if(sel[id] > 0 && byId(id)){ items++; units += sel[id]; } }
   return {items, units};
 }
 
 /* ══ Persistence ═══════════════════════════════════════════════════════ */
+function saveDb(){ store('db', db); store('uid', uid); }
 function save(){
   store('sel', sel); store('custom', custom); store('cid', cid);
-  store('job', {client:$('#f-client').value, date:$('#f-date').value, loc:$('#f-loc').value, who:$('#f-who').value});
+  store('job', {client:$('#f-client').value, date:$('#f-date').value,
+                loc:$('#f-loc').value, who:$('#f-who').value});
 }
+function saveKits(){ store('kits', kits); store('activeKit', activeKit); }
+
 function restore(){
+  db     = load('db', null);
+  if(!Array.isArray(db) || !db.length) db = clone(SEED);
+  uid    = load('uid', 1)     || 1;
   sel    = load('sel', {})    || {};
   custom = load('custom', []) || [];
   cid    = load('cid', 1)     || 1;
   kits   = load('kits', [])   || [];
+  activeKit = load('activeKit', null);
+
+  /* v1 keyed selections by array index; ids are stable strings now. */
+  try{
+    const old = localStorage.getItem('gps.v1.sel');
+    if(old && !localStorage.getItem(K+'sel')){
+      const o = JSON.parse(old), m = {};
+      for(const k in o) if(/^\d+$/.test(k)) m['i'+k] = o[k];
+      sel = m; save();
+    }
+  }catch(e){}
+
   const j = load('job', null);
   if(j){
     $('#f-client').value = j.client || ''; $('#f-date').value = j.date || '';
@@ -651,6 +1052,19 @@ function restore(){
     const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
     $('#f-date').value = t.toISOString().slice(0,10);
   }
+  prune();
+}
+/* Drop selections pointing at items that no longer exist, and clamp any
+   quantity that now exceeds stock. */
+function prune(){
+  let changed = false;
+  for(const id in sel){
+    const it = byId(id);
+    if(!it){ delete sel[id]; changed = true; }
+    else if(sel[id] > (it.q || 0)){ sel[id] = it.q || 0; changed = true; }
+    if(sel[id] === 0){ delete sel[id]; changed = true; }
+  }
+  if(changed) save();
 }
 
 /* ══ Toast ═════════════════════════════════════════════════════════════ */
@@ -658,13 +1072,13 @@ let toastT;
 function toast(msg){
   const el = $('#toast');
   el.textContent = msg; el.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200);
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400);
 }
 
 /* ══ Selection ═════════════════════════════════════════════════════════ */
 function setQty(id, q){
   const it = byId(id); if(!it) return;
-  const max = it.q || 99;
+  const max = it.q || 0;
   if(q > max){
     const row = document.querySelector('.row[data-id="'+id+'"]');
     if(row){ row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
@@ -676,7 +1090,7 @@ function setQty(id, q){
 }
 function bump(id, d){ setQty(id, (sel[id] || 0) + d); }
 
-/* Repaint one row in place — keeps the list from jumping while tapping. */
+/* Repaint one row in place so the list doesn't jump while tapping. */
 function paintRow(id){
   const row = document.querySelector('.row[data-id="'+id+'"]');
   if(!row){ renderCatalog(); return; }
@@ -684,57 +1098,54 @@ function paintRow(id){
   row.classList.toggle('sel', q > 0);
   row.querySelector('.step .n').textContent = q;
   row.querySelector('.step .minus').disabled = q <= 0;
-  row.querySelector('.step .plus').disabled = q >= (it.q || 99);
-  const st = row.querySelector('.stock');
-  if(st) st.innerHTML = stockHTML(it, q);
+  row.querySelector('.step .plus').disabled = q >= (it.q || 0);
+  row.querySelector('.stock').innerHTML = stockHTML(it, q);
   if(onlySel && q === 0) renderCatalog();
 }
+/* Stock reads as a row of pips you can count; past a dozen units counting
+   stops helping, so it becomes a proportional meter instead. */
 function stockHTML(it, q){
   const avail = it.q || 0;
-  let h = '';
-  if(avail <= 8 && avail > 0){
-    h += '<div class="pips" aria-hidden="true">';
+  let h = '<span class="meter" aria-hidden="true">';
+  if(avail > 0 && avail <= 12){
     for(let i=0;i<avail;i++) h += '<span class="pip'+(i < q ? ' f' : '')+'"></span>';
-    h += '</div>';
+  }else if(avail > 12){
+    h += '<span class="bar"><span style="width:'+Math.round(q/avail*100)+'%"></span></span>';
   }
-  h += '<span class="stock-n">' + (q > 0 ? q + '/' + avail : avail) + '</span>';
+  h += '</span><span class="stock-n">' + (q > 0 ? q + '/' + avail : avail) + '</span>';
   return h;
 }
 
-/* ══ Render: chips ═════════════════════════════════════════════════════ */
+/* ══ Catalog ═══════════════════════════════════════════════════════════ */
+function itId(it){ return it.id; }
+function matches(it){
+  if(onlySel && !(sel[it.id] > 0)) return false;
+  if(!query) return true;
+  const hay = (label(it)+' '+it.g+' '+(it.d||'')+' '+CATS[it.c].ar+' '+CATS[it.c].en).toLowerCase();
+  return query.toLowerCase().split(/\s+/).every(w => hay.indexOf(w) >= 0);
+}
+
 function renderChips(){
   const counts = {};
   for(const id in sel){ const it = byId(id); if(it && sel[id] > 0) counts[it.c] = (counts[it.c] || 0) + 1; }
-  const n = selCount().items;
   let h = '<button class="chip" type="button" data-f="all" aria-pressed="'+(filter==='all')+'">الكل'
-        + '<span class="c">'+ITEMS.length+'</span></button>';
+        + '<span class="c">'+db.length+'</span></button>';
   ORDER.forEach(k => {
-    const total = k === 'extra' ? custom.length : ITEMS.filter(i => i.c === k).length;
+    const total = inCat(k).length;
     if(!total) return;
     h += '<button class="chip" type="button" data-f="'+k+'" aria-pressed="'+(filter===k)+'">'
        + esc(CATS[k].ar) + '<span class="c">' + (counts[k] ? counts[k]+'/'+total : total) + '</span></button>';
   });
   h += '<button class="chip on-badge" type="button" data-only="1" aria-pressed="'+onlySel+'">'
-     + 'المختار بس<span class="c">'+n+'</span></button>';
+     + 'المختار بس<span class="c">'+selCount().items+'</span></button>';
   $('#chips').innerHTML = h;
 }
 
-/* ══ Render: catalog ═══════════════════════════════════════════════════ */
-function matches(it){
-  if(onlySel && !(sel[itId(it)] > 0)) return false;
-  if(!query) return true;
-  const hay = (label(it)+' '+it.g+' '+CATS[it.c].ar+' '+CATS[it.c].en).toLowerCase();
-  return query.toLowerCase().split(/\s+/).every(w => hay.indexOf(w) >= 0);
-}
-function itId(it){ return it.id != null ? it.id : it.i; }
-
 function renderCatalog(){
-  const host = $('#catalog');
   let h = '', shown = 0;
-
   ORDER.forEach(cat => {
     if(filter !== 'all' && filter !== cat) return;
-    const items = allOf(cat).filter(matches);
+    const items = inCat(cat).filter(matches);
     if(!items.length) return;
     shown += items.length;
 
@@ -746,17 +1157,16 @@ function renderCatalog(){
        + '<span class="tot">'+items.length+' أصناف · '+units+' قطعة</span>'
        + '</div>';
 
-    /* Group by the sheet's "equipment" column — real taxonomy, not decoration */
+    /* Grouped by the sheet's own "equipment" column — real taxonomy. */
     const groups = [];
     items.forEach(it => {
       let g = groups.filter(x => x.name === it.g)[0];
       if(!g){ g = {name:it.g, rows:[]}; groups.push(g); }
       g.rows.push(it);
     });
-
     groups.forEach(g => {
-      /* A group header supplies the context, so rows under one can show the
-         short detail; a lone row with no detail needs no header at all. */
+      /* A header supplies the context, so rows under one show the short
+         detail; a lone row with no detail needs no header at all. */
       const bare = g.rows.length === 1 && !g.rows[0].d;
       h += '<div class="grp">';
       if(!bare) h += '<div class="grp-label">'+esc(g.name)+'</div>';
@@ -775,16 +1185,15 @@ function renderCatalog(){
       + (onlySel ? 'لسه مختارتش حاجة — شيل فلتر «المختار بس».' : 'جرّب كلمة تانية أو شيل الفلتر.')
       + '</small></div>';
   }
-  host.innerHTML = h;
+  $('#catalog').innerHTML = h;
 }
 
 function rowHTML(it, hasHeader){
-  const id = itId(it), q = sel[id] || 0;
+  const id = it.id, q = sel[id] || 0;
   const nm = hasHeader ? (it.d || it.g) : label(it), ar = isAr(nm);
-  /* The group label and category heading sit directly above, so a caption
-     here would only repeat them — it earns its place on ungrouped rows. */
   const meta = hasHeader ? '' : subLabel(it);
-  return '<div class="row'+(q>0?' sel':'')+(ar?' ar':'')+'" data-id="'+id+'">'
+  return '<div class="row'+(q>0?' sel':'')+(ar?' ar':'')+'" data-id="'+esc(id)+'">'
+       + thumbHTML(it)
        + '<div class="row-main" role="button" tabindex="0" aria-label="زوّد '+esc(label(it))+'">'
        +   '<div class="row-name">'+esc(nm)+'</div>'
        +   (meta ? '<div class="row-meta">'+esc(meta)+'</div>' : '')
@@ -793,13 +1202,12 @@ function rowHTML(it, hasHeader){
        + '<div class="stock">'+stockHTML(it, q)+'</div>'
        /* + sits on the start (right) edge — the first control the eye meets */
        + '<div class="step">'
-       +   '<button class="plus" type="button" aria-label="زوّد" '+(q>=(it.q||99)?'disabled':'')+'>+</button>'
+       +   '<button class="plus" type="button" aria-label="زوّد" '+(q>=(it.q||0)?'disabled':'')+'>+</button>'
        +   '<span class="n">'+q+'</span>'
        +   '<button class="minus" type="button" aria-label="قلّل" '+(q<=0?'disabled':'')+'>−</button>'
        + '</div></div>';
 }
 
-/* ══ Render: dock + kits ═══════════════════════════════════════════════ */
 function renderDock(){
   const c = selCount();
   $('#tItems').textContent = c.items;
@@ -807,26 +1215,145 @@ function renderDock(){
   $('#goSheet').disabled = c.items === 0;
   $('#saveKit').disabled = c.items === 0;
   $('#clearAll').disabled = c.items === 0;
-}
-function renderKits(){
-  const host = $('#kits');
-  if(!kits.length){ host.innerHTML = ''; return; }
-  let h = '<span class="lbl">أطقم محفوظة</span>';
-  kits.forEach((k, i) => {
-    h += '<span class="kit"><b data-kit="'+i+'" role="button" tabindex="0">'+esc(k.name)+'</b>'
-       + '<button class="x" type="button" data-del="'+i+'" aria-label="امسح طقم '+esc(k.name)+'">×</button></span>';
-  });
-  host.innerHTML = h;
+
+  const k = activeKit ? kits.filter(x => x.id === activeKit)[0] : null;
+  $('#kitBar').classList.toggle('hide', !k);
+  if(k) $('#kbName').textContent = k.name;
 }
 
-/* ══ Selected rows, in sheet order ═════════════════════════════════════ */
+/* ══ Kits ══════════════════════════════════════════════════════════════ */
+function kitCounts(k){
+  let items = 0, units = 0;
+  for(const id in k.sel){
+    const known = db.some(d => d.id === id) || (k.custom||[]).some(c => c.id === id);
+    if(k.sel[id] > 0 && known){ items++; units += k.sel[id]; }
+  }
+  return {items, units};
+}
+function kitPreview(k){
+  const names = [];
+  for(const id in k.sel){
+    if(!(k.sel[id] > 0)) continue;
+    const it = db.filter(d => d.id === id)[0] || (k.custom||[]).filter(c => c.id === id)[0];
+    if(it) names.push(label(it) + (k.sel[id] > 1 ? ' ×' + k.sel[id] : ''));
+  }
+  if(!names.length) return 'الطقم فاضي — أو أصنافه اتمسحت من الداتا بيز.';
+  return names.slice(0, 6).join(' · ') + (names.length > 6 ? ' … و' + (names.length-6) + ' كمان' : '');
+}
+function renderKits(){
+  $('#kitCount').textContent = kits.length ? kits.length : '';
+  if(!kits.length){
+    $('#kitList').innerHTML = '<div class="empty">'
+      + '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
+      + '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>'
+      + '<p>لسه مفيش أطقم محفوظة</p>'
+      + '<small>اختار معداتك من تبويب «المعدات» ودوس «حفظ كطقم» — هتلاقيه هنا.</small></div>';
+    return;
+  }
+  let h = '';
+  kits.forEach(k => {
+    const c = kitCounts(k);
+    h += '<article class="kitcard'+(k.id === activeKit ? ' active' : '')+'" data-kit="'+esc(k.id)+'">'
+       + '<div class="kc-head">'
+       +   '<h3>'+esc(k.name)+'</h3>'
+       +   (k.id === activeKit ? '<span class="kc-live">مفتوح دلوقتي</span>' : '')
+       +   '<span class="kc-meta"><b>'+c.items+'</b> صنف · <b>'+c.units+'</b> قطعة'
+       +   (k.at ? ' · ' + esc(new Date(k.at).toLocaleDateString('en-GB')) : '') + '</span>'
+       + '</div>'
+       + '<p class="kc-prev">'+esc(kitPreview(k))+'</p>'
+       + '<div class="kc-act">'
+       +   '<button class="btn btn-sm btn-pri" data-act="open" type="button">فتح وتعديل</button>'
+       +   '<button class="btn btn-sm" data-act="rename" type="button">تغيير الاسم</button>'
+       +   '<button class="btn btn-sm" data-act="dup" type="button">نسخة</button>'
+       +   '<button class="btn btn-sm btn-danger kc-del" data-act="del" type="button" aria-label="امسح طقم '+esc(k.name)+'">'
+       +     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+       +     '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>'
+       + '</div></article>';
+  });
+  $('#kitList').innerHTML = h;
+}
+function newKit(name){
+  const k = {id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+             name:name, sel:clone(sel), custom:clone(custom), at:Date.now()};
+  kits.push(k); activeKit = k.id; saveKits();
+  return k;
+}
+
+/* ══ Database editor ═══════════════════════════════════════════════════ */
+function renderDb(){
+  const q = dbQuery.toLowerCase();
+  const hit = it => (!q || (label(it)+' '+it.g+' '+(it.d||'')+' '+CATS[it.c].ar).toLowerCase().indexOf(q) >= 0)
+                 && (!noPhotoOnly || !photoURL[it.id]);
+  let h = '', shown = 0;
+
+  const missing = noPhotoCount();
+  $('#noPhotoChip').textContent = 'لسه من غير صورة (' + missing + ')';
+  $('#noPhotoChip').setAttribute('aria-pressed', String(noPhotoOnly));
+  $('#noPhotoChip').classList.toggle('hide', missing === 0 && !noPhotoOnly);
+
+  DBCATS.forEach(cat => {
+    const items = db.filter(it => it.c === cat && hit(it));
+    if(!items.length) return;
+    shown += items.length;
+    h += '<div class="dbcat"><span>'+esc(CATS[cat].ar)+'</span><span class="en">'+esc(CATS[cat].en)+'</span>'
+       + '<span class="rule"></span><span class="tot">'+items.length+' أصناف · '
+       + items.reduce((s,i)=>s+(i.q||0),0)+' قطعة</span></div>';
+    items.forEach(it => {
+      const used = sel[it.id] > 0;
+      h += '<div class="dbrow'+(used?' used':'')+'" data-id="'+esc(it.id)+'">'
+         + thumbHTML(it)
+         + '<input type="text" data-f="d" value="'+esc(it.d || '')+'" placeholder="الموديل / التفاصيل" aria-label="الموديل">'
+         + '<input type="text" data-f="g" value="'+esc(it.g || '')+'" placeholder="المجموعة" aria-label="المجموعة">'
+         + '<select data-f="c" aria-label="القسم">'
+         +   DBCATS.map(c => '<option value="'+c+'"'+(c===it.c?' selected':'')+'>'+esc(CATS[c].ar)+'</option>').join('')
+         + '</select>'
+         + '<input type="number" data-f="q" value="'+(it.q||0)+'" min="0" max="999" aria-label="العدد">'
+         + '<button class="dbdel" data-act="del" type="button" aria-label="امسح '+esc(label(it))+'">'
+         +   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+         +   '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>'
+         + (it.n ? '<span class="dbnote">⚠ '+esc(it.n)+' <button data-act="clearnote" type="button">تمام، شيل التنبيه</button></span>' : '')
+         + '</div>';
+    });
+  });
+
+  if(!shown){
+    h = '<div class="empty"><p>مفيش نتايج</p><small>جرّب كلمة تانية.</small></div>';
+  }
+  $('#dbList').innerHTML = h;
+  const units = db.reduce((s,i) => s + (i.q||0), 0);
+  $('#dbStat').textContent = db.length + ' صنف · ' + units + ' قطعة';
+}
+
+function dbSet(id, field, value){
+  const it = db.filter(x => x.id === id)[0]; if(!it) return;
+  if(field === 'q'){
+    let v = parseInt(value, 10); if(isNaN(v) || v < 0) v = 0; if(v > 999) v = 999;
+    it.q = v;
+    if(sel[id] > v){ if(v === 0) delete sel[id]; else sel[id] = v; save(); }
+  }else{
+    it[field] = String(value).slice(0, 60);
+  }
+  saveDb();
+}
+function dbDelete(id){
+  const it = db.filter(x => x.id === id)[0]; if(!it) return;
+  const inKits = kits.filter(k => k.sel && k.sel[id] > 0).length;
+  let msg = 'نمسح «' + label(it) + '» من الداتا بيز؟';
+  if(inKits) msg += '\nموجود في ' + inKits + ' طقم — هيتشال منها كمان.';
+  if(!confirm(msg)) return;
+  db = db.filter(x => x.id !== id);
+  delete sel[id];
+  kits.forEach(k => { if(k.sel) delete k.sel[id]; });
+  saveDb(); save(); saveKits();
+  renderDb(); renderCatalog(); renderChips(); renderDock(); renderKits();
+  toast('اتمسح');
+}
+
+/* ══ Sheet ═════════════════════════════════════════════════════════════ */
 function selectedRows(){
   const out = [];
   ORDER.forEach(cat => {
-    allOf(cat).forEach(it => {
-      const id = itId(it);
-      if(sel[id] > 0) out.push({it, id, q:sel[id], cat});
-    });
+    inCat(cat).forEach(it => { if(sel[it.id] > 0) out.push({it, q:sel[it.id], cat}); });
   });
   return out;
 }
@@ -834,27 +1361,24 @@ function jobData(){
   const d = $('#f-date').value;
   let dtxt = '—';
   if(d){
-    const dt = new Date(d + 'T00:00:00');
     try{
-      dtxt = dt.toLocaleDateString('ar-EG-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+      dtxt = new Date(d + 'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',
+        {weekday:'long', day:'numeric', month:'long', year:'numeric'});
     }catch(e){ dtxt = d; }
   }
-  return {
-    client:$('#f-client').value.trim() || '—',
-    date:dtxt,
-    loc:$('#f-loc').value.trim() || '—',
-    who:$('#f-who').value.trim() || '—'
-  };
+  return {client:$('#f-client').value.trim() || '—', date:dtxt,
+          loc:$('#f-loc').value.trim() || '—', who:$('#f-who').value.trim() || '—'};
 }
 const TICKS = ['جهّزت','خرجت','رجعت','اتخزنت'];
 
-/* ══ Render: the paper sheet ═══════════════════════════════════════════ */
 function renderSheet(){
   const rows = selectedRows(), j = jobData(), c = selCount();
+  const k = activeKit ? kits.filter(x => x.id === activeKit)[0] : null;
   let h = '<div class="ph"><div>'
         + '<h2>شيت تجهيز معدات</h2>'
         + '<span class="en">Gear Pull Sheet</span></div>'
-        + '<div class="stamp">'+esc(new Date().toLocaleDateString('en-GB'))+'</div></div>'
+        + '<div class="stamp">'+(k ? esc(k.name)+'<br>' : '')
+        + esc(new Date().toLocaleDateString('en-GB'))+'</div></div>'
         + '<div class="jobgrid">'
         + cell('العميل', j.client) + cell('تاريخ التصوير', j.date)
         + cell('المكان', j.loc) + cell('المسؤول', j.who)
@@ -862,8 +1386,7 @@ function renderSheet(){
 
   h += '<table class="sheet"><thead><tr>'
      + '<th>#</th><th class="name-h">المعدة</th><th>العدد</th>'
-     + TICKS.map(t => '<th>'+t+'</th>').join('')
-     + '<th>ملاحظات</th></tr></thead><tbody>';
+     + TICKS.map(t => '<th>'+t+'</th>').join('') + '<th>ملاحظات</th></tr></thead><tbody>';
 
   let n = 0, lastCat = null;
   rows.forEach(r => {
@@ -872,26 +1395,24 @@ function renderSheet(){
       h += '<tr class="band"><td colspan="8">'+esc(CATS[r.cat].ar)+' · '+esc(CATS[r.cat].en)+'</td></tr>';
     }
     n++;
-    const nm = label(r.it), ar = isAr(nm);
+    const nm = label(r.it);
     h += '<tr><td class="n">'+n+'</td>'
-       + '<td class="nm'+(ar?' ar':'')+'"><div class="t">'+esc(nm)+'</div>'
+       + '<td class="nm'+(isAr(nm)?' ar':'')+'"><div class="t">'+esc(nm)+'</div>'
        + (groupOf(r.it) ? '<div class="s">'+esc(groupOf(r.it))+'</div>' : '') + '</td>'
        + '<td class="q">'+r.q+'</td>'
        + TICKS.map(() => '<td class="tick"><i></i></td>').join('')
        + '<td class="note-c"></td></tr>';
   });
   h += '</tbody></table>';
-
   h += '<div class="pf"><div class="totals">'+c.items+' صنف · '+c.units+' قطعة <span>إجمالي المطلوب</span></div>'
      + '<div class="sig"><div>سلّم — التوقيع</div><div>استلم — التوقيع</div></div></div>';
-
   $('#paper').innerHTML = h;
 }
 function cell(k, v){ return '<div><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>'; }
 
 /* ══ PNG export ════════════════════════════════════════════════════════
-   Drawn by hand on a canvas rather than rasterising the DOM: it is the one
-   approach that works in every browser and keeps Arabic shaping intact.  */
+   Drawn by hand on a canvas rather than rasterising the DOM: it is the
+   one approach that works in every browser and keeps Arabic shaping.   */
 const CAIRO = 'Cairo, sans-serif', BARLOW = '"Barlow Semi Condensed", sans-serif';
 
 function txt(ctx, s, x, y, opt){
@@ -900,15 +1421,12 @@ function txt(ctx, s, x, y, opt){
   ctx.font = opt.font || '400 20px ' + CAIRO;
   ctx.fillStyle = opt.color || '#101519';
   ctx.textAlign = opt.align || 'right';
-  ctx.textBaseline = opt.baseline || 'alphabetic';
   ctx.direction = opt.dir || 'rtl';
   if(opt.ls != null && 'letterSpacing' in ctx) ctx.letterSpacing = opt.ls;
   let str = String(s == null ? '' : s);
-  if(opt.max){
-    if(ctx.measureText(str).width > opt.max){
-      while(str.length > 1 && ctx.measureText(str + '…').width > opt.max) str = str.slice(0, -1);
-      str += '…';
-    }
+  if(opt.max && ctx.measureText(str).width > opt.max){
+    while(str.length > 1 && ctx.measureText(str + '…').width > opt.max) str = str.slice(0, -1);
+    str += '…';
   }
   ctx.fillText(str, x, y);
   ctx.restore();
@@ -923,8 +1441,9 @@ function rrect(ctx, x, y, w, h, r){
   ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
 }
 
-async function buildPNG(){
+function buildPNG(){
   const rows = selectedRows(), j = jobData(), c = selCount();
+  const kit = activeKit ? kits.filter(x => x.id === activeKit)[0] : null;
   const W = 1400, M = 54, CW = W - M*2;
   const HEAD = 250, BAND = 42, ROW = 56, FOOT = 130;
   let bands = 0, last = null;
@@ -932,31 +1451,28 @@ async function buildPNG(){
   const H = HEAD + 40 + bands*BAND + rows.length*ROW + FOOT;
 
   const cv = document.createElement('canvas');
-  const S = 2;                                  /* draw at 2× for crisp print */
+  const S = 2;                                /* 2× so it stays crisp in print */
   cv.width = W*S; cv.height = H*S;
   const ctx = cv.getContext('2d');
   ctx.scale(S, S);
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
 
-  /* columns, laid out right-to-left */
   const defs = [['n',44],['name',520],['q',70],['t0',118],['t1',118],['t2',118],['t3',118],['note',186]];
   const col = {}; let right = W - M;
   defs.forEach(d => { col[d[0]] = {r:right, w:d[1], l:right-d[1], c:right-d[1]/2}; right -= d[1]; });
 
-  /* white-balance strip */
   const g = ctx.createLinearGradient(M, 0, W-M, 0);
   g.addColorStop(0,'#3F7FA0'); g.addColorStop(.28,'#7FB2CE'); g.addColorStop(.52,'#DCE5EA');
   g.addColorStop(.78,'#E9B06A'); g.addColorStop(1,'#D9822B');
   ctx.fillStyle = g; ctx.fillRect(M, 34, CW, 5);
 
-  /* title */
   txt(ctx, 'شيت تجهيز معدات', W-M, 92, {font:'700 40px '+CAIRO});
   txt(ctx, 'GEAR PULL SHEET', W-M, 116, {font:'600 15px '+BARLOW, color:'#78848D', dir:'ltr', ls:'.18em'});
   txt(ctx, new Date().toLocaleDateString('en-GB'), M, 92,
       {font:'600 17px '+BARLOW, color:'#78848D', align:'left', dir:'ltr'});
+  if(kit) txt(ctx, kit.name, M, 116, {font:'600 16px '+CAIRO, color:'#B4650F', align:'left'});
   line(ctx, M, 134, W-M, 134, '#101519', 2);
 
-  /* job strip */
   const cells = [['العميل', j.client], ['تاريخ التصوير', j.date], ['المكان', j.loc], ['المسؤول', j.who]];
   const cwid = CW/4;
   cells.forEach((cl, i) => {
@@ -967,7 +1483,6 @@ async function buildPNG(){
   });
   line(ctx, M, 214, W-M, 214, '#C9D2D8', 1);
 
-  /* table head */
   let y = 250;
   txt(ctx, '#', col.n.c, y, {font:'700 13px '+BARLOW, color:'#3D474F', align:'center', dir:'ltr'});
   txt(ctx, 'المعدة', col.name.r-8, y, {font:'700 15px '+CAIRO, color:'#3D474F'});
@@ -1005,7 +1520,6 @@ async function buildPNG(){
     y += ROW;
   });
 
-  /* footer */
   y += 26;
   line(ctx, M, y, W-M, y, '#101519', 2);
   txt(ctx, c.items+' صنف · '+c.units+' قطعة', W-M, y+34, {font:'700 20px '+CAIRO});
@@ -1022,7 +1536,6 @@ async function exportPNG(){
   const btn = $('#imgBtn'), old = btn.innerHTML;
   btn.disabled = true; btn.textContent = 'بيحضّر الصورة…';
   try{
-    /* Make sure both faces are rasterised before the canvas touches them */
     if(document.fonts && document.fonts.load){
       await Promise.all([
         document.fonts.load('700 40px Cairo', 'شيت'),
@@ -1034,7 +1547,6 @@ async function exportPNG(){
       await document.fonts.ready;
     }
     const blob = await buildPNG();
-    const j = jobData();
     const stamp = ($('#f-date').value || 'sheet').replace(/-/g,'');
     const cl = $('#f-client').value.trim().replace(/[\\/:*?"<>|]/g,'').slice(0,28);
     const name = 'gear-' + stamp + (cl ? '-' + cl : '') + '.png';
@@ -1056,7 +1568,7 @@ async function exportPNG(){
   }
 }
 
-/* ══ Plain text (for WhatsApp) ═════════════════════════════════════════ */
+/* ══ Plain text (WhatsApp) ═════════════════════════════════════════════ */
 function sheetText(){
   const rows = selectedRows(), j = jobData(), c = selCount();
   let t = '*شيت تجهيز معدات*\n';
@@ -1067,8 +1579,7 @@ function sheetText(){
     n++;
     t += n + ') ' + label(r.it) + ' — ' + r.q + '\n';
   });
-  t += '\n*الإجمالي: ' + c.items + ' صنف / ' + c.units + ' قطعة*';
-  return t;
+  return t + '\n*الإجمالي: ' + c.items + ' صنف / ' + c.units + ' قطعة*';
 }
 async function copyText(){
   const t = sheetText();
@@ -1085,16 +1596,68 @@ async function copyText(){
   }
 }
 
-/* ══ Views ═════════════════════════════════════════════════════════════ */
-function showSheet(){
-  renderSheet();
-  $('#pickView').classList.add('hide'); $('#dock').classList.add('hide');
-  $('#sheetView').classList.remove('hide');
-  window.scrollTo(0, 0);
+/* ══ Lightbox ══════════════════════════════════════════════════════════ */
+let lbId = null, lbReturn = null;
+function openShot(id){
+  const it = byId(id); if(!it) return;
+  lbId = id; lbReturn = document.activeElement;
+  const url = photoURL[id];
+  $('#lbImg').innerHTML = url
+    ? '<img src="'+esc(url)+'" alt="'+esc(label(it))+'">'
+    : shapeSVG(it, 'lb-shape');
+  $('#lbImg').classList.toggle('drawn', !url);
+  $('#lbName').textContent = label(it);
+  $('#lbName').className = isAr(label(it)) ? '' : 'lat';
+  const bits = [];
+  if(groupOf(it)) bits.push(groupOf(it));
+  if(CATS[it.c]) bits.push(CATS[it.c].ar);
+  bits.push('متاح ' + (it.q || 0));
+  $('#lbMeta').textContent = bits.join(' · ');
+  $('#lbHint').classList.toggle('hide', !!url);
+  $('#lbDel').classList.toggle('hide', !url);
+  $('#lb').classList.remove('hide');
+  $('#lbSet').focus();
 }
-function showPick(){
-  $('#sheetView').classList.add('hide');
-  $('#pickView').classList.remove('hide'); $('#dock').classList.remove('hide');
+function closeShot(){
+  $('#lb').classList.add('hide'); lbId = null;
+  if(lbReturn && lbReturn.focus) lbReturn.focus();
+}
+function repaintThumbs(id){
+  const it = byId(id); if(!it) return;
+  $$('.thumb[data-shot="'+id+'"]').forEach(t => {
+    const url = photoURL[id];
+    t.classList.toggle('has', !!url);
+    t.innerHTML = url ? '<img src="'+esc(url)+'" alt="">' : shapeSVG(it);
+  });
+}
+async function attachPhoto(file){
+  if(!lbId || !file) return;
+  const id = lbId;
+  try{
+    const blob = await shrink(file, 1000);
+    await savePhoto(id, blob);
+    repaintThumbs(id);
+    if(lbId === id) openShot(id);
+    if(view === 'db') renderDb();
+    toast('الصورة اتحفظت');
+  }catch(e){
+    toast('الصورة مانفعتش — جرّب صورة تانية');
+  }
+}
+
+/* ══ Views ═════════════════════════════════════════════════════════════ */
+function show(v){
+  view = v;
+  $('#pickView').classList.toggle('hide', v !== 'pick');
+  $('#dock').classList.toggle('hide', v !== 'pick');
+  $('#sheetView').classList.toggle('hide', v !== 'sheet');
+  $('#kitsView').classList.toggle('hide', v !== 'kits');
+  $('#dbView').classList.toggle('hide', v !== 'db');
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  if(v === 'sheet') renderSheet();
+  if(v === 'kits') renderKits();
+  if(v === 'db') renderDb();
+  window.scrollTo(0, 0);
 }
 
 /* ══ Theme ═════════════════════════════════════════════════════════════ */
@@ -1102,8 +1665,7 @@ const SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4
 const MOON = '<path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.4 8.4 0 1 0 20 14.5Z"/>';
 function effTheme(){
   const s = document.documentElement.getAttribute('data-theme');
-  if(s) return s;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 }
 function paintThemeBtn(){
   const dark = effTheme() === 'dark';
@@ -1112,6 +1674,11 @@ function paintThemeBtn(){
 }
 
 /* ══ Wiring ════════════════════════════════════════════════════════════ */
+function refreshAll(){
+  renderChips(); renderCatalog(); renderDock(); renderKits();
+  if(view === 'db') renderDb();
+}
+
 function init(){
   const saved = load('theme', null);
   if(saved) document.documentElement.setAttribute('data-theme', saved);
@@ -1119,14 +1686,22 @@ function init(){
   document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
 
   restore();
-  renderChips(); renderCatalog(); renderDock(); renderKits();
+  refreshAll();
+  loadPhotos().then(() => { refreshAll(); if(view === 'db') renderDb(); });
+
+  /* tabs */
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if(b) show(b.dataset.v);
+  });
 
   /* catalog: tap the name to add one, steppers to fine-tune */
   $('#catalog').addEventListener('click', e => {
+    const shot = e.target.closest('[data-shot]');
+    if(shot){ openShot(shot.dataset.shot); return; }
     const row = e.target.closest('.row'); if(!row) return;
     const id = row.dataset.id;
-    if(e.target.closest('.plus'))       bump(id, +1);
-    else if(e.target.closest('.minus')) bump(id, -1);
+    if(e.target.closest('.plus'))          bump(id, +1);
+    else if(e.target.closest('.minus'))    bump(id, -1);
     else if(e.target.closest('.row-main')) bump(id, +1);
   });
   $('#catalog').addEventListener('keydown', e => {
@@ -1137,8 +1712,7 @@ function init(){
 
   $('#chips').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if(!b) return;
-    if(b.dataset.only) onlySel = !onlySel;
-    else filter = b.dataset.f;
+    if(b.dataset.only) onlySel = !onlySel; else filter = b.dataset.f;
     renderChips(); renderCatalog();
   });
 
@@ -1147,10 +1721,9 @@ function init(){
     clearTimeout(qT);
     qT = setTimeout(() => { query = e.target.value.trim(); renderCatalog(); }, 120);
   });
-
   $$('.job input').forEach(i => i.addEventListener('input', save));
 
-  /* custom items */
+  /* one-off sheet extras */
   $('#addToggle').addEventListener('click', () => {
     $('#addForm').classList.toggle('hide');
     if(!$('#addForm').classList.contains('hide')) $('#addName').focus();
@@ -1163,45 +1736,157 @@ function init(){
     custom.push({id, c:'extra', g:nm, d:'', q:99});
     sel[id] = q;
     $('#addName').value = ''; $('#addQty').value = 1;
-    save(); renderChips(); renderCatalog(); renderDock();
-    toast('اتضاف: ' + nm);
+    save(); refreshAll(); toast('اتضاف للشيت: ' + nm);
   }
   $('#addSave').addEventListener('click', addCustom);
   $('#addName').addEventListener('keydown', e => { if(e.key === 'Enter') addCustom(); });
 
   /* kits */
   $('#saveKit').addEventListener('click', () => {
-    const nm = prompt('اسم الطقم؟ (مثلاً: تصوير منتجات)');
+    const nm = prompt('اسم الطقم؟\nمثلاً: تصوير منتجات — أو اسم العميل');
     if(!nm || !nm.trim()) return;
-    kits.push({name:nm.trim().slice(0,28), sel:JSON.parse(JSON.stringify(sel)), custom:JSON.parse(JSON.stringify(custom))});
-    store('kits', kits); renderKits(); toast('الطقم اتحفظ');
+    newKit(nm.trim().slice(0, 40));
+    renderDock(); renderKits();
+    toast('اتحفظ — هتلاقيه في تبويب الأطقم');
   });
-  $('#kits').addEventListener('click', e => {
-    const del = e.target.closest('[data-del]');
-    if(del){
-      kits.splice(+del.dataset.del, 1); store('kits', kits); renderKits(); return;
-    }
-    const use = e.target.closest('[data-kit]');
-    if(use){
-      const k = kits[+use.dataset.kit];
-      sel = JSON.parse(JSON.stringify(k.sel || {}));
-      custom = JSON.parse(JSON.stringify(k.custom || []));
+  $('#kbSave').addEventListener('click', () => {
+    const k = kits.filter(x => x.id === activeKit)[0]; if(!k) return;
+    k.sel = clone(sel); k.custom = clone(custom); k.at = Date.now();
+    saveKits(); renderKits(); toast('التعديلات اتحفظت في «' + k.name + '»');
+  });
+  $('#kbDetach').addEventListener('click', () => {
+    activeKit = null; saveKits(); renderDock(); renderKits();
+  });
+
+  $('#kitList').addEventListener('click', e => {
+    const card = e.target.closest('.kitcard'); if(!card) return;
+    const id = card.dataset.kit, i = kits.findIndex(x => x.id === id);
+    if(i < 0) return;
+    const act = (e.target.closest('[data-act]') || {}).dataset;
+    if(!act) return;
+    if(act.act === 'open'){
+      sel = clone(kits[i].sel || {}); custom = clone(kits[i].custom || []);
       custom.forEach(cu => { const n = parseInt(cu.id.slice(1), 10); if(n >= cid) cid = n + 1; });
-      save(); renderChips(); renderCatalog(); renderDock(); toast('اتحمّل: ' + k.name);
+      activeKit = id; prune(); save(); saveKits(); refreshAll(); show('pick');
+      toast('اتفتح: ' + kits[i].name);
+    }else if(act.act === 'rename'){
+      const nm = prompt('الاسم الجديد؟', kits[i].name);
+      if(nm && nm.trim()){ kits[i].name = nm.trim().slice(0, 40); saveKits(); renderKits(); renderDock(); }
+    }else if(act.act === 'dup'){
+      const c = clone(kits[i]);
+      c.id = 'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      c.name = kits[i].name + ' — نسخة'; c.at = Date.now();
+      kits.splice(i+1, 0, c); saveKits(); renderKits(); toast('اتعملت نسخة');
+    }else if(act.act === 'del'){
+      if(!confirm('نمسح طقم «' + kits[i].name + '»؟')) return;
+      if(kits[i].id === activeKit) activeKit = null;
+      kits.splice(i, 1); saveKits(); renderKits(); renderDock();
     }
   });
 
   $('#clearAll').addEventListener('click', () => {
     if(!confirm('نمسح كل اللي اتحدد؟')) return;
-    sel = {}; custom = [];
-    save(); renderChips(); renderCatalog(); renderDock();
+    sel = {}; custom = []; save(); refreshAll();
   });
 
-  $('#goSheet').addEventListener('click', showSheet);
-  $('#backBtn').addEventListener('click', showPick);
+  /* database editor */
+  let dbT;
+  $('#dbList').addEventListener('input', e => {
+    const f = e.target.dataset.f; if(!f) return;
+    const row = e.target.closest('.dbrow');
+    dbSet(row.dataset.id, f, e.target.value);
+    clearTimeout(dbT);
+    dbT = setTimeout(() => { renderChips(); renderCatalog(); renderDock(); $('#dbStat').textContent =
+      db.length + ' صنف · ' + db.reduce((s,i)=>s+(i.q||0),0) + ' قطعة'; }, 250);
+  });
+  $('#dbList').addEventListener('change', e => {
+    if(e.target.dataset.f === 'c'){ renderDb(); renderChips(); renderCatalog(); }
+  });
+  $('#dbList').addEventListener('click', e => {
+    const shot = e.target.closest('[data-shot]');
+    if(shot){ openShot(shot.dataset.shot); return; }
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const row = e.target.closest('.dbrow');
+    if(b.dataset.act === 'del') dbDelete(row.dataset.id);
+    else if(b.dataset.act === 'clearnote'){
+      const it = db.filter(x => x.id === row.dataset.id)[0];
+      if(it){ delete it.n; saveDb(); renderDb(); renderCatalog(); }
+    }
+  });
+  let dbqT;
+  $('#dbq').addEventListener('input', e => {
+    clearTimeout(dbqT);
+    dbqT = setTimeout(() => { dbQuery = e.target.value.trim(); renderDb(); }, 120);
+  });
+  $('#dbAdd').addEventListener('click', () => {
+    const it = {id:'u'+(uid++), c:'other', g:'', d:'', q:1};
+    db.push(it); saveDb(); dbQuery = ''; $('#dbq').value = '';
+    renderDb(); renderChips(); renderCatalog();
+    const row = document.querySelector('.dbrow[data-id="'+it.id+'"]');
+    if(row){ row.scrollIntoView({block:'center'}); row.querySelector('input').focus(); }
+  });
+  $('#dbExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({v:2, at:Date.now(), items:db}, null, 2)],
+                          {type:'application/json'});
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'gear-database-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('النسخة اتحمّلت — احتفظ بيها');
+  });
+  $('#dbImportBtn').addEventListener('click', () => $('#dbFile').click());
+  $('#dbFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const data = JSON.parse(rd.result);
+        const items = Array.isArray(data) ? data : data.items;
+        if(!Array.isArray(items) || !items.length) throw 0;
+        const ok = items.filter(x => x && x.id && CATS[x.c])
+                        .map(x => ({id:String(x.id), c:x.c, g:String(x.g||''),
+                                    d:String(x.d||''), q:Math.max(0, parseInt(x.q,10)||0),
+                                    ...(x.n ? {n:String(x.n)} : {})}));
+        if(!ok.length) throw 0;
+        if(!confirm('هنستبدل الداتا بيز الحالية بـ ' + ok.length + ' صنف من الملف. تمام؟')) return;
+        db = ok; saveDb(); prune(); refreshAll(); renderDb();
+        toast('الداتا بيز اتحدّثت');
+      }catch(err){ toast('الملف مش مظبوط — لازم يكون نسخة اتحمّلت من هنا'); }
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+  $('#dbReset').addEventListener('click', () => {
+    if(!confirm('نرجّع الداتا بيز زي ما كانت في الإكسل؟\nأي تعديل أو إضافة عملتها هتروح.')) return;
+    db = clone(SEED); uid = 1; saveDb(); prune(); refreshAll(); renderDb();
+    toast('رجعت للأصل');
+  });
+
+  /* sheet */
+  $('#goSheet').addEventListener('click', () => show('sheet'));
+  $('#backBtn').addEventListener('click', () => show('pick'));
   $('#printBtn').addEventListener('click', () => window.print());
   $('#imgBtn').addEventListener('click', exportPNG);
   $('#waBtn').addEventListener('click', copyText);
+
+  /* photos */
+  $('#lbX').addEventListener('click', closeShot);
+  $('#lb').addEventListener('click', e => { if(e.target.id === 'lb') closeShot(); });
+  addEventListener('keydown', e => { if(e.key === 'Escape' && lbId) closeShot(); });
+  $('#lbSet').addEventListener('click', () => $('#photoFile').click());
+  $('#lbDel').addEventListener('click', async () => {
+    if(!lbId) return;
+    const id = lbId;
+    await dropPhoto(id);
+    repaintThumbs(id); openShot(id);
+    if(view === 'db') renderDb();
+    toast('الصورة اتشالت');
+  });
+  $('#photoFile').addEventListener('change', e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if(f) attachPhoto(f);
+  });
+  $('#noPhotoChip').addEventListener('click', () => { noPhotoOnly = !noPhotoOnly; renderDb(); });
 
   $('#themeBtn').addEventListener('click', () => {
     const next = effTheme() === 'dark' ? 'light' : 'dark';
